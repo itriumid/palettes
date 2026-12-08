@@ -107,11 +107,11 @@ test("Rhodonite's code colors meet level AA on every surface code sits on", () =
 
 test("the check catches a faint code color, and skips only the background shades", () => {
   const faint = structuredClone(CODE_COLORS);
-  faint.dark.syntax.rose = "#ee8193"; // 4.41:1 on --elevated
+  faint.dark.syntax.rose = "#f57bb1"; // 4.49:1 on --elevated: just under the line, so rounding can't hide it
   faint.light.terminal.yellow = "#e6cf98";
   faint.dark.terminal.black = "#2b2b2b"; // a background shade: allowed
   assert.deepEqual(codeColorProblems(css, faint), [
-    "code colors, dark: syntax rose on --elevated is 4.41:1, needs 4.5:1",
+    "code colors, dark: syntax rose on --elevated is 4.49:1, needs 4.5:1",
     "code colors, light: terminal yellow on --bg is 1.46:1, needs 4.5:1",
   ]);
 });
