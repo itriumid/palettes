@@ -141,9 +141,9 @@ Rhodonite:
 | Token | Dark | Light |
 | --- | --- | --- |
 | Background | `#2B2B2B` | `#FAFAFA` |
-| Surface | `#343434` | `#FFFFFF` |
-| Elevated | `#3E3E3E` | `#F1F1F1` |
-| Border | `#474747` | `#E4E4E4` |
+| Surface | `#352E31` | `#FFFFFF` |
+| Elevated | `#41383C` | `#F1F1F1` |
+| Border | `#574A4F` | `#E4E4E4` |
 | Text | `#F2F2F2` | `#2B2B2B` |
 | Muted | `#AAAAAA` | `#6B6B6B` |
 | Accent | `#FEBFCA` | `#FEBFCA` |
