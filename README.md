@@ -186,6 +186,28 @@ background, surface and elevated colors, and every terminal color at 4.5:1 on th
 The exceptions are black on dark and white on light, which are background shades by convention
 (`TERMINAL_BACKGROUND_SHADES`).
 
+### White, black, and programs that assume a dark background
+
+Because white is a background shade on light (`#E4E4E4` on `#FAFAFA`), a program that draws its
+quiet text in white disappears in light mode. Many do: they assume a dark background, where white
+with the dim attribute makes a soft gray. On Rhodonite dark that gray is `#909090` and reads
+fine; on light, white dimmed toward the background is barely darker than it. Black on dark has the
+same problem the other way round. So:
+
+- **What we make draws quiet text in bright black** (ANSI 8, `#969696` on dark, `#6B6B6B` on
+  light), which reaches 4.5:1 in both modes, never in white or black.
+- **Other programs need their light setting.** Claude Code is the one met most: its `dark-ansi`
+  theme uses these colors but draws secondary text in dimmed white. Its choices, by what they
+  cost:
+  - **Auto (match terminal)**, in `/theme` or `"theme": "auto"` in `~/.claude/settings.json`,
+    follows the terminal's light or dark by itself, but uses Claude Code's own colors instead
+    of Rhodonite's.
+  - **Light mode (ANSI colors only)** keeps Rhodonite's colors and reads well on light, but has
+    to be chosen by hand whenever the terminal goes light, and back again after.
+  - **A terminal's minimum contrast**, where it has one (Herdr's `minimum_contrast`; about 2 is
+    enough), fixes every program at once, but turns faint text into full black, so quiet text
+    looks like the rest.
+
 ## Adding a palette
 
 1. Add it to `PALETTES` in `src/lib/palettes.ts`.
