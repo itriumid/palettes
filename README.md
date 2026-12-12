@@ -186,6 +186,24 @@ background, surface and elevated colors, and every terminal color at 4.5:1 on th
 The exceptions are black on dark and white on light, which are background shades by convention
 (`TERMINAL_BACKGROUND_SHADES`).
 
+### Every palette's code colors
+
+`PALETTE_CODE_COLORS` has a set for every palette, keyed by its id, in the same shape;
+Rhodonite's is `CODE_COLORS`. The Catppuccin flavors use Catppuccin's own terminal colors (as its
+terminal ports have them) and its syntax colors in Rhodonite's slots: rose is red, sage green, sand
+yellow, pink mauve, punctuation overlay 2. Each dark flavor pairs with Latte in light mode. Where
+one misses 4.5:1, its lightness is stepped until it passes, keeping its hue: Latte's yellows,
+greens, cyans and pinks deepen most, and bright black lightens in every dark flavor. Each adapted
+color has Catppuccin's own value next to it in `palettes.ts`.
+
+```js
+import { PALETTE_CODE_COLORS } from "@itrium/palettes/palettes";
+import { codeColorProblems } from "@itrium/palettes/check";
+
+PALETTE_CODE_COLORS["catppuccin-mocha"].dark.terminal.green; // "#a6e3a1"
+codeColorProblems(css, PALETTE_CODE_COLORS["catppuccin-mocha"], "catppuccin-mocha"); // []
+```
+
 ### White, black, and programs that assume a dark background
 
 Because white is a background shade on light (`#E4E4E4` on `#FAFAFA`), a program that draws its
