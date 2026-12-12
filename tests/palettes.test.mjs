@@ -12,7 +12,7 @@ import {
   prePaintProblems,
   tokensFor,
 } from "../dist/check.js";
-import { CODE_COLORS, PALETTES } from "../dist/palettes.js";
+import { CODE_COLORS, PALETTE_CODE_COLORS, PALETTES } from "../dist/palettes.js";
 
 const css = readFileSync(STYLESHEET_URL, "utf8");
 
@@ -103,6 +103,22 @@ test("app.html has to read both keys before the first paint", () => {
 
 test("Rhodonite's code colors meet level AA on every surface code sits on", () => {
   assert.deepEqual(codeColorProblems(css), []);
+});
+
+test("every palette has code colors, and they meet level AA on its own surfaces", () => {
+  assert.deepEqual(Object.keys(PALETTE_CODE_COLORS), PALETTES.map((p) => p.id));
+  assert.equal(PALETTE_CODE_COLORS.rhodonite, CODE_COLORS);
+  for (const [id, colors] of Object.entries(PALETTE_CODE_COLORS)) {
+    assert.deepEqual(codeColorProblems(css, colors, id), [], id);
+  }
+});
+
+test("a palette's code colors are checked on its own surfaces, and named", () => {
+  const faint = structuredClone(PALETTE_CODE_COLORS["catppuccin-mocha"]);
+  faint.light.terminal.yellow = "#df8e1d"; // Latte's own yellow: 2.31:1 on its background
+  assert.deepEqual(codeColorProblems(css, faint, "catppuccin-mocha"), [
+    "catppuccin-mocha code colors, light: terminal yellow on --bg is 2.31:1, needs 4.5:1",
+  ]);
 });
 
 test("the check catches a faint code color, and skips only the background shades", () => {
